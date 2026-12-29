@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>МузМагазин — продажа музыкальных инструментов</title>
+
+  <!-- Шрифты (fonts.txt: Montserrat + Roboto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="header" id="header">
+    <video class="header__video" autoplay muted loop playsinline poster="img/video-poster.jpg">
+      <source src="video/video.mp4" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video>
+
+    <div class="header__overlay">
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/" class="logo">🎸 МузМагазин</a>
+
+        <!-- Десктопное меню (выпадающее по наведению) -->
+        <ul class="nav__list" id="navList">
+          <li class="nav__item nav__item--dropdown">
+            <a href="/catalog" class="nav__link">Каталог ▾</a>
+            <ul class="dropdown">
+              <li><a href="/catalog#guitars">Гитары</a></li>
+              <li><a href="/catalog#pianos">Фортепиано</a></li>
+              <li><a href="/catalog#drums">Ударные</a></li>
+              <li><a href="/catalog#winds">Духовые</a></li>
+            </ul>
+          </li>
+          <li class="nav__item"><a href="/about" class="nav__link">О нас</a></li>
+          <li class="nav__item"><a href="/contacts" class="nav__link">Контакты</a></li>
+          <li class="nav__item">
+            <button class="btn btn--accent" id="openPopupBtn" type="button">Связь с нами</button>
+          </li>
+        </ul>
+
+        <!-- Кнопка бургер (мобильная версия) -->
+        <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+
+      <!-- Мобильное меню -->
+      <ul class="mobile-menu" id="mobileMenu">
+        <li><a href="/catalog">Каталог</a></li>
+        <li><a href="/about">О нас</a></li>
+        <li><a href="/contacts">Контакты</a></li>
+        <li><button class="btn btn--accent" id="openPopupBtnMobile" type="button">Связь с нами</button></li>
+      </ul>
+
+      <div class="hero">
+        <h1 class="hero__title">Музыка начинается здесь</h1>
+        <p class="hero__subtitle">Профессиональные инструменты для музыкантов любого уровня</p>
+        <a href="#catalog" class="btn btn--accent btn--lg">Смотреть каталог</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= КАТАЛОГ ================= -->
+  <main>
+    <section class="section" id="catalog">
+      <h2 class="section__title">Популярные инструменты</h2>
+      <div class="catalog" id="catalogGrid">
+        <!-- Карточки рендерятся реактивно из app.js -->
+      </div>
+    </section>
+
+    <!-- ================= О НАС ================= -->
+    <section class="section section--dark" id="about">
+      <h2 class="section__title">О нас</h2>
+      <p class="section__text">
+        Мы — команда музыкантов и мастеров. Уже 15 лет подбираем инструменты,
+        ремонтируем и настраиваем их. Даём гарантию 2 года на каждый инструмент.
+      </p>
+    </section>
+
+    <!-- ================= КОНТАКТЫ / ФОРМА ================= -->
+    <section class="section" id="contacts">
+      <h2 class="section__title">Свяжитесь с нами</h2>
+      <form class="form" id="contactForm" novalidate>
+        <div class="form__row">
+          <label for="name">Имя *</label>
+          <input type="text" id="name" name="name" required minlength="2" placeholder="Ваше имя">
+        </div>
+        <div class="form__row">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required placeholder="mail@example.com">
+        </div>
+        <div class="form__row">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="form__row">
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" rows="4" placeholder="Какой инструмент вас интересует?"></textarea>
+        </div>
+        <button type="submit" class="btn btn--accent" id="submitBtn">Отправить</button>
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 МузМагазин. Все права защищены.</p>
+  </footer>
+
+  <!-- ================= ПОПАП КОНТАКТНОЙ ФОРМЫ ================= -->
+  <div class="popup" id="popup" hidden>
+    <div class="popup__overlay" data-close></div>
+    <div class="popup__content" id="popupContent" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <button class="popup__close" type="button" data-close aria-label="Закрыть">×</button>
+      <h3 id="popupTitle">Связь с нами</h3>
+      <form class="form form--popup" id="popupForm" novalidate>
+        <div class="form__row">
+          <label for="p_name">Имя *</label>
+          <input type="text" id="p_name" name="name" required minlength="2">
+        </div>
+        <div class="form__row">
+          <label for="p_email">Email *</label>
+          <input type="email" id="p_email" name="email" required>
+        </div>
+        <div class="form__row">
+          <label for="p_phone">Телефон</label>
+          <input type="tel" id="p_phone" name="phone">
+        </div>
+        <div class="form__row">
+          <label for="p_message">Сообщение</label>
+          <textarea id="p_message" name="message" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn--accent" id="popupSubmitBtn">Отправить</button>
+        <p class="form__status" id="popupStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= СКРИПТЫ ================= -->
+  <!-- Van (реактивный фреймворк, аналог Vue/MobX + роутинг) -->
+  <script src="https://cdn.jsdelivr.net/npm/vanjs-core@1.5.5/src/van.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/popup.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
